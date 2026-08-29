@@ -1,0 +1,73 @@
+/* styles specific to the single event page */
+
+.card {
+    margin-bottom: 20px;
+}
+
+.event-hero-image {
+    height: 320px;
+}
+
+.event-meta-block {
+    margin-top: 10px;
+}
+
+.event-stats {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.event-stats .dot-separator {
+    color: #cbd5e1;
+}
+
+.event-price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 14px 0;
+}
+
+/* ---- Reviews & Comments panels ---- */
+.panel {
+    padding: 20px;
+    /* margin-bottom: 20px; */
+}
+
+.panel-title {
+    margin-bottom: 14px;
+}
+
+.review-form,
+.comment-form {
+    margin-bottom: 20px;
+}
+
+.comment-form {
+    display: flex;
+    gap: 10px;
+}
+
+.comment-form input[type="text"] {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+}
+
+.review-item,
+.comment-item {
+    border-top: 1px solid #e2e8f0;
+    padding: 12px 0;
+}
+
+.review-date {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.comment-timestamp {
+    color: #64748b;
+    font-size: 0.85rem;
+}

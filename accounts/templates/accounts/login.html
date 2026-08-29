@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Log In - EventHub{% endblock %}
+
+{% block content %}
+
+    <div class="card form-card">
+        <h1>Log In</h1>
+
+        <form method="post" class="stacked">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" required>
+            </div>
+            <button type="submit">Log In</button>
+        </form>
+
+        <p class="form-footnote">
+            Don't have an account? <a href="{% url 'accounts:signup' %}">Sign up</a>
+        </p>
+    </div>
+
+{% endblock %}

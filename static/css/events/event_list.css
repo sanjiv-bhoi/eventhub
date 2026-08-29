@@ -1,0 +1,44 @@
+/* styles specific to the event list / search page */
+
+.filters {
+    align-items: center;
+}
+
+.filters .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.filters select,
+.filters input[type="text"] {
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.btn-clear {
+    background: #64748b;
+}
+
+.btn-clear:hover {
+    background: #475569;
+}
+
+.results-count {
+    margin: 14px 0;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.event-rating {
+    font-weight: 500;
+}
+
+.event-seats {
+    font-size: 0.85rem;
+    color: #64748b;
+}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Browse Events - EventHub{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/events/event_list.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <form method="get" class="filters">
+        <input type="text" name="q" placeholder="Search events" value="{{ query }}">
+
+        <select name="category">
+            <option value="">All Categories</option>
+            {% for category in categories %}
+                <option value="{{ category.slug }}"
+                    {% if category.slug == selected_category %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="sort">
+            <option value="-date" {% if sort == "-date" %}selected{% endif %}>Date: Latest First</option>
+            <option value="date" {% if sort == "date" %}selected{% endif %}>Date:Soonest First</option>
+            <option value="price" {% if sort == "price" %}selected{% endif %}>Price: Low to High</option>
+            <option value="-price" {% if sort == "-price" %}selected{% endif %}>Price: High to Low</option>
+            <option value="-avg_rating" {% if sort == "-avg_rating" %}selected{% endif %}>Top Rated</option>
+        </select>
+
+        <label class="checkbox-group">
+            <input type="checkbox" name="upcoming" value="1" {% if show_upcoming_only %}checked{% endif %}>
+            Upcoming only
+        </label>
+
+        <button type="submit">Apply</button>
+        <a href="{% url 'events:event_list' %}" class="btn btn-clear">Clear</a>
+    </form>
+
+    <p class="results-count">
+        {{ page_obj.paginator.count }} event{{ page_obj.paginator.count|pluralize }} found
+    </p>
+
+    <div class="event-grid">
+        {% for event in page_obj %}
+            <div class="card">
+                {% if event.image %}
+                    <img src="{{ event.image.url }}" alt="{{ event.title }}">
+                {% else %}
+                    <img src="{% static 'img/placeholder.jpg' %}" alt="No image">
+                {% endif %}
+                <div class="card-body">
+                    <span class="badge">{{ event.category.name|default:"Uncategorized" }}</span>
+                    <h3><a href="{{ event.get_absolute_url }}">{{ event.title }}</a></h3>
+                    <p class="card-meta">{{ event.date|date:"d M Y, g:i A" }} · {{ event.location }}</p>
+                    <p class="card-meta">
+                        {% if event.price == 0 %}Free{% else %}₹{{ event.price|floatformat:2 }}{% endif %}
+                        {% if event.avg_rating %}
+                            · <span class="event-rating">⭐ {{ event.avg_rating|floatformat:1 }}</span> ({{ event.review_count }})
+                        {% else %}
+                            · No reviews yet
+                        {% endif %}
+                    </p>
+                    <p class="event-seats">{{ event.seats_left }} seats left</p>
+                </div>
+            </div>
+        {% empty %}
+            <p>No events found. Try a different search or filter.</p>
+        {% endfor %}
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page=1&q={{ query }}&category={{ selected_category }}&sort={{ sort }}">« First</a>
+                <a href="?page={{ page_obj.previous_page_number }}&q={{ query }}&category={{ selected_category }}&sort={{ sort }}">Prev</a>
+            {% endif %}
+
+            <span class="current">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}&q={{ query }}&category={{ selected_category }}&sort={{ sort }}">Next</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}&q={{ query }}&category={{ selected_category }}&sort={{ sort }}">Last »</a>
+            {% endif %}
+        </div>
+    {% endif %}
+
+{% endblock %}

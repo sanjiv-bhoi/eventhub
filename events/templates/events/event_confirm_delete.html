@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+
+<!-- A Warning page to confirm if the user really wants to delete an event -->
+
+{% block title %}Delete {{ event.title }} - EventHub{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/events/event_form.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <div class="card form-card">
+        <h1>Delete Event?</h1>
+        <p>Are you sure you want to delete <strong>"{{ event.title }}"</strong>?</p>
+        <p>This will also permanently delete all its bookings, reviews, and comments. This cannot be undone.</p>
+
+        <form method="post" class="form-actions">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, Delete It</button>
+            <a href="{{ event.get_absolute_url }}" class="btn btn-clear">Cancel</a>
+        </form>
+    </div>
+
+{% endblock %}

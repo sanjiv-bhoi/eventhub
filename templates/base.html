@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EventHub{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" type="image/x-icon" href="{% static 'img/title.svg' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="{% url 'events:event_list' %}" class="brand">EventHub</a>
+
+            <form method="get" action="{% url 'events:event_list' %}">
+                <input type="text" name="q" placeholder="Search events"
+                       value="{{ request.GET.q|default:'' }}">
+            </form>
+
+            <div class="links">
+                <a href="{% url 'events:event_list' %}">Browse Events</a>
+
+                {% if user.is_authenticated %}
+                    {% if user.is_organizer %}
+                        <a href="{% url 'events:organizer_dashboard' %}">Dashboard</a>
+                        <a href="{% url 'events:event_create' %}">+ New Event</a>
+                    {% else %}
+                        <a href="{% url 'bookings:my_bookings' %}">My Bookings</a>
+                    {% endif %}
+                    <a href="{% url 'accounts:profile' %}">{{ user.full_name }}</a>
+                    <a href="{% url 'accounts:logout' %}">Logout</a>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}">Login</a>
+                    <a href="{% url 'accounts:signup' %}">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>

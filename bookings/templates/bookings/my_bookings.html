@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}My Bookings - EventHub{% endblock %}
+
+{% block content %}
+
+    <h1 class="page-title">My Bookings</h1>
+
+    {% for booking in bookings %}
+        <div class="mini-list-item">
+            <div>
+                <a class="item-title" href="{{ booking.event.get_absolute_url }}">{{ booking.event.title }}</a>
+                <p class="card-meta">{{ booking.event.date|date:"d M Y, g:i A" }} · {{ booking.quantity }} ticket{{ booking.quantity|pluralize }} · ₹{{ booking.total_price|floatformat:2 }}</p>
+            </div>
+            <div>
+                {% if booking.status == "CONFIRMED" %}
+                    <span class="badge status-badge-booked">Confirmed</span>
+                    <a href="{% url 'bookings:cancel_booking' booking.pk %}" class="btn btn-danger">Cancel</a>
+                {% else %}
+                    <span class="badge status-badge-soldout">Cancelled</span>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <p class="empty-note">You haven't booked any events yet. <a href="{% url 'events:event_list' %}">Browse events</a></p>
+    {% endfor %}
+
+{% endblock %}

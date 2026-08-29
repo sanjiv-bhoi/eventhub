@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Page Not Found - EventHub{% endblock %}
+
+{% block content %}
+
+    <div class="card form-card error-page">
+        <img id="image-404" src="{% static 'img/404.png' %}" alt="404">
+        <p class="error-message">We couldn't find the page you're looking for.</p>
+        <p class="card-meta">The event may have been removed, or the link might be broken.</p>
+        <a href="{% url 'events:event_list' %}" class="btn">Back to Events</a>
+    </div>
+
+{% endblock %}

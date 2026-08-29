@@ -1,0 +1,45 @@
+/* Style for profile page */
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.profile-header h1 a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.profile-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e2e8f0;
+}
+
+.edit-profile {
+    width: 24px;
+}
+
+.profile-role-badge {
+    background: #1e2a38;
+    color: #fff;
+}
+
+.profile-section {
+    margin-bottom: 30px;
+}
+
+.profile-section h2 {
+    margin-bottom: 12px;
+}
+
+.mini-list-item .status-confirmed {
+    color: #065f46;
+}
+
+.mini-list-item .status-cancelled {
+    color: #991b1b;
+}

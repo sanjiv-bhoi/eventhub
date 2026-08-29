@@ -1,0 +1,12 @@
+/* Style for booking_form */
+
+.booking-summary {
+    background: #f8fafc;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.booking-summary p {
+    margin-bottom: 6px;
+}

@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ event.title }} - EventHub{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/events/event_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <div class="card">
+        {% if event.image %}
+            <img src="{{ event.image.url }}" alt="{{ event.title }}" class="event-hero-image">
+        {% else %}
+            <img src="{% static 'img/placeholder.jpg' %}" alt="No image" class="event-hero-image">
+        {% endif %}
+
+        <div class="card-body">
+            <span class="badge">{{ event.category.name|default:"Uncategorized" }}</span>
+            <h1 class="event-meta-block">{{ event.title }}</h1>
+
+            <p class="card-meta event-meta-block">
+                📅 {{ event.date|date:"l, d M Y, g:i A" }}<br>
+                📍 {{ event.location }}<br>
+                👤 Organized by {{ event.organizer.full_name }}
+            </p>
+
+            <div class="description">
+                {{ event.description|linebreaks }}
+            </div>
+
+            <p class="card-meta event-stats">
+                {% if event.avg_rating %}
+                    <span>⭐ {{ event.avg_rating|floatformat:1 }} average rating</span>
+                {% else %}
+                    <span>No reviews yet</span>
+                {% endif %}
+                <span class="dot-separator">·</span>
+                <span>{{ event.seats_left }} of {{ event.capacity }} seats left</span>
+            </p>
+
+            <p class="event-price">
+                {% if event.price == 0 %}Free{% else %}₹{{ event.price }} Only{% endif %}
+            </p>
+
+            {% if user.is_authenticated %}
+                {% if user == event.organizer %}
+                    <a href="{% url 'events:event_update' event.slug %}" class="btn">Edit Event</a>
+                    <a href="{% url 'events:event_delete' event.slug %}" class="btn btn-danger">Delete Event</a>
+                {% elif not user.is_organizer %}
+                    {% if user_ticket_count %}
+                        <span class="badge status-badge-booked">
+                            ✓ You have {{ user_ticket_count }} ticket{{ user_ticket_count|pluralize }} booked for this event
+                        </span>
+                    {% endif %}
+                    {% if event.is_past %}
+                        <span class="badge status-badge-soldout">Event has ended</span>
+                    {% elif event.seats_left > 0 %}
+                        <a href="{% url 'bookings:create_booking' event.slug %}" class="btn">Book Tickets</a>
+                    {% else %}
+                        <span class="badge status-badge-soldout">Sold Out</span>
+                    {% endif %}
+                {% endif %}
+            {% else %}
+                <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn">Log in to book</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- ---- Reviews ---- -->
+    <div class="card panel">
+        <h2 class="panel-title">Reviews ({{ reviews|length }})</h2>
+
+        {% if user.is_authenticated and not user.is_organizer %}
+            <form method="post" action="{% url 'events:add_review' event.slug %}" class="stacked review-form">
+                {% csrf_token %}
+                <p>
+                    <label>{{ review_form.rating.label }}</label>
+                    {{ review_form.rating }}
+                </p>
+                <p>
+                    <label>{{ review_form.comment.label }}</label>
+                    {{ review_form.comment }}
+                </p>
+                <button type="submit">Submit Review</button>
+            </form>
+        {% endif %}
+
+        {% for review in reviews %}
+            <div class="review-item">
+                <strong>{{ review.attendee.full_name }}</strong>
+                 ⭐&nbsp;{{ review.rating }}/5
+                <p class="review-date">{{ review.created_at|date:"d M Y" }}</p>
+                <p>{{ review.comment }}</p>
+            </div>
+        {% empty %}
+            <p class="empty-note">No reviews yet — be the first!</p>
+        {% endfor %}
+    </div>
+
+    <!-- ---- Comments (generic model) ---- -->
+    <div class="card panel">
+        <h2 class="panel-title">Comments ({{ comments|length }})</h2>
+
+        {% if user.is_authenticated %}
+            <form method="post" action="{% url 'events:add_comment' event.slug %}" class="comment-form">
+                {% csrf_token %}
+                {{ comment_form.text }}
+                <button type="submit">Post</button>
+            </form>
+        {% endif %}
+
+        {% for comment in comments %}
+            <div class="comment-item">
+                <strong>{{ comment.author.full_name }}</strong>
+                <span class="comment-timestamp"> · {{ comment.created_at|timesince }} ago</span>
+                <p>{{ comment.text }}</p>
+            </div>
+        {% empty %}
+            <p class="empty-note">No comments yet.</p>
+        {% endfor %}
+    </div>
+
+{% endblock %}

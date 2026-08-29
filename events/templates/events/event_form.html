@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ action }} Event - EventHub{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/events/event_form.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <div class="card form-card">
+        <h1>{{ action }} Event</h1>
+
+        <form method="post" enctype="multipart/form-data" class="stacked">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <ul class="errorlist">
+                            {% for error in field.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            {% if event and event.image %}
+                <div class="current-image">
+                    <label>Current image:</label>
+                    <img src="{{ event.image.url }}" alt="{{ event.title }}">
+                </div>
+            {% endif %}
+
+            <div class="form-actions">
+                <button type="submit">{{ action }} Event</button>
+                {% if event %}
+                    <a href="{{ event.get_absolute_url }}" class="btn btn-clear">Cancel</a>
+                {% else %}
+                    <a href="{% url 'events:event_list' %}" class="btn btn-clear">Cancel</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+{% endblock %}

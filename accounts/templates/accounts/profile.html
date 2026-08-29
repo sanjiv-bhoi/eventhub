@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Profile - EventHub{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/accounts/profile.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <div class="profile-header">
+        {% if user.avatar %}
+            <img src="{{ user.avatar.url }}" alt="{{ user.full_name }}" class="profile-avatar">
+        {% else %}
+            <img src="{% static 'img/user-avatar.png' %}" alt="user avatar" class="profile-avatar">
+        {% endif %}
+        <div>
+            <h1>{{ user.full_name }}<a href="{% url 'accounts:profile_edit' %}"> <img class="edit-profile" src="{% static 'img/edit-user.png' %}" alt="edit profile"></a></h1>
+            <p class="card-meta">{{ user.email }}</p>
+            {% if user.phone %}
+                <p class="card-meta">📞 {{ user.phone }}</p>
+            {% endif %}
+            <span class="badge profile-role-badge">{{ user.get_role_display }}</span>
+        </div>
+    </div>
+
+    {% if user.bio %}
+        <div class="description">
+            {{ user.bio|linebreaks }}
+        </div>
+    {% endif %}
+
+    {% if user.is_organizer %}
+        <div class="profile-section">
+            <h2>My Events ({{ my_events|length }})</h2>
+            {% for event in my_events %}
+                <div class="mini-list-item">
+                    <a  class="item-title" href="{{ event.get_absolute_url }}">{{ event.title }}</a>
+                    <span class="card-meta">{{ event.date|date:"d M Y" }}</span>
+                </div>
+            {% empty %}
+                <p class="empty-note">You haven't created any events yet.</p>
+            {% endfor %}
+        </div>
+    {% else %}
+
+        <div class="profile-section">
+            <h2>My Bookings ({{ bookings|length }})</h2>
+            {% for booking in bookings %}
+                <div class="mini-list-item">
+                    <a class="item-title" href="{{ booking.event.get_absolute_url }}">{{ booking.event.title }}</a>
+                    <span>
+                        {{ booking.quantity }} ticket{{ booking.quantity|pluralize }} ·
+                        {% if booking.status == "CONFIRMED" %}
+                            <span class="status-confirmed">Confirmed</span>
+                        {% else %}
+                            <span class="status-cancelled">Cancelled</span>
+                        {% endif %}
+                    </span>
+                </div>
+            {% empty %}
+                <p class="empty-note">No bookings yet.</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+{% endblock %}

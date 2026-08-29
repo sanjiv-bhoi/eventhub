@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Cancel Booking - EventHub{% endblock %}
+
+{% block content %}
+
+    <div class="card form-card">
+        <h1>Cancel Tickets?</h1>
+        <p>Are you sure you want to cancel your tickets for <strong>"{{ booking.event.title }}"</strong>?</p>
+        <p class="card-meta">You currently have <strong>{{ booking.quantity }} ticket{{ booking.quantity|pluralize }}</strong> confirmed on this booking worth <strong>₹{{booking.total_price}}</strong></p>
+
+        <form method="post" class="stacked">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <ul class="errorlist">
+                            {% for error in field.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-danger">Cancel These Tickets</button>
+                <a href="{% url 'bookings:my_bookings' %}" class="btn btn-clear">Keep Tickets</a>
+            </div>
+        </form>
+    </div>
+
+{% endblock %}

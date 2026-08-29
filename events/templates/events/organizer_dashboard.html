@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard - EventHub{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/events/organizer_dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <h1 class="page-title">Organizer Dashboard</h1>
+
+    <div class="dashboard-summary">
+        <div class="summary-card">
+            <div class="value">{{ my_events|length }}</div>
+            <div class="label">Total Events</div>
+        </div>
+        <div class="summary-card">
+            <div class="value">{{ total_tickets }}</div>
+            <div class="label">Tickets Sold</div>
+        </div>
+        <div class="summary-card">
+            <div class="value">₹{{ total_revenue|floatformat:2 }}</div>
+            <div class="label">Total Revenue</div>
+        </div>
+    </div>
+
+    {% if my_events %}
+        <table class="dashboard-table">
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>Date</th>
+                    <th>Tickets Sold</th>
+                    <th>Revenue</th>
+                    <th>Avg Rating</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in my_events %}
+                    <tr>
+                        <td><a class="item-title" href="{{ event.get_absolute_url }}">{{ event.title }}</a></td>
+                        <td>{{ event.date|date:"d M Y" }}</td>
+                        <td>{{ event.tickets_sold|default:0 }}</td>
+                        <td>${{ event.revenue|default:0|floatformat:2 }}</td>
+                        <td>
+                            {% if event.avg_rating %}
+                                ⭐ {{ event.avg_rating|floatformat:1 }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                        <td><a href="{% url 'events:event_update' event.slug %}" class="btn">Edit</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="no-events-note">
+            <p>You haven't created any events yet.</p>
+            <a href="{% url 'events:event_create' %}" class="btn">Create Your First Event</a>
+        </div>
+    {% endif %}
+
+{% endblock %}
