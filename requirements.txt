@@ -9,6 +9,7 @@ Django==6.1
 django-cloudinary-storage==0.3.0
 executing==2.2.1
 Faker==40.36.0
+gunicorn==26.2.0
 idna==3.19
 ipython==9.16.1
 ipython_pygments_lexers==1.1.1
