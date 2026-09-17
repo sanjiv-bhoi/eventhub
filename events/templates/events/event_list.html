@@ -45,27 +45,29 @@
 
     <div class="event-grid">
         {% for event in page_obj %}
-            <div class="card">
-                {% if event.image %}
-                    <img src="{{ event.image.url }}" alt="{{ event.title }}">
-                {% else %}
-                    <img src="{% static 'img/placeholder.jpg' %}" alt="No image">
-                {% endif %}
-                <div class="card-body">
-                    <span class="badge">{{ event.category.name|default:"Uncategorized" }}</span>
-                    <h3><a href="{{ event.get_absolute_url }}">{{ event.title }}</a></h3>
-                    <p class="card-meta">{{ event.date|date:"d M Y, g:i A" }} · {{ event.location }}</p>
-                    <p class="card-meta">
-                        {% if event.price == 0 %}Free{% else %}₹{{ event.price|floatformat:2 }}{% endif %}
-                        {% if event.avg_rating %}
-                            · <span class="event-rating">⭐ {{ event.avg_rating|floatformat:1 }}</span> ({{ event.review_count }})
-                        {% else %}
-                            · No reviews yet
-                        {% endif %}
-                    </p>
-                    <p class="event-seats">{{ event.seats_left }} seats left</p>
+            <a href="{{ event.get_absolute_url }}" class="event-card-hyperlink">
+                <div class="card">
+                    {% if event.image %}
+                        <img src="{{ event.image.url }}" alt="{{ event.title }}">
+                    {% else %}
+                        <img src="{% static 'img/placeholder.jpg' %}" alt="No image">
+                    {% endif %}
+                    <div class="card-body">
+                        <span class="badge">{{ event.category.name|default:"Uncategorized" }}</span>
+                        <h3>{{ event.title }}</h3>
+                        <p class="card-meta">{{ event.date|date:"d M Y, g:i A" }} · {{ event.location }}</p>
+                        <p class="card-meta">
+                            {% if event.price == 0 %}Free{% else %}₹{{ event.price|floatformat:2 }}{% endif %}
+                            {% if event.avg_rating %}
+                                · <span class="event-rating">⭐ {{ event.avg_rating|floatformat:1 }}</span> ({{ event.review_count }})
+                            {% else %}
+                                · No reviews yet
+                            {% endif %}
+                        </p>
+                        <p class="event-seats">{{ event.seats_left }} seats left</p>
+                    </div>
                 </div>
-            </div>
+            </a>
         {% empty %}
             <p>No events found. Try a different search or filter.</p>
         {% endfor %}

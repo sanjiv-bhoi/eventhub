@@ -1,3 +1,5 @@
+/* ---- Global CSS ---- */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -127,11 +129,6 @@ main {
 .card-body h3 {
     font-size: 1.05rem;
     margin-bottom: 6px;
-}
-
-.card-body a:not(.btn) {
-    color: #1a1a1a;
-    text-decoration: none;
 }
 
 .card-meta {
